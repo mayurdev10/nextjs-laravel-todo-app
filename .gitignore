@@ -1,0 +1,13 @@
+backend/vendor/
+frontend/node_modules/
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+.next/
+backend/storage/
+backend/.phpunit.result.cache
+backend/phpunit.xml
+frontend/.turbo/
+
+
