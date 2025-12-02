@@ -17,16 +17,14 @@ class TodoController extends Controller
     {
         try {
             $perPage = $request->query('per_page', 10);
-            $perPage = min(max((int) $perPage, 1), 100); // Limit between 1 and 100
+            $perPage = min(max((int) $perPage, 1), 100);
 
             $query = Todo::where('user_id', $request->user()->id);
 
-            // Filter by priority if provided
             if ($request->has('priority') && in_array($request->priority, ['low', 'medium', 'high'])) {
                 $query->where('priority', $request->priority);
             }
 
-            // Sort by priority (high > medium > low) then by created_at
             $todos = $query->orderByRaw("FIELD(priority, 'high', 'medium', 'low')")
                            ->orderByDesc('created_at')
                            ->paginate($perPage);
