@@ -7,13 +7,21 @@ use Illuminate\Database\Eloquent\Model;
 class Todo extends Model
 {
     protected $fillable = [
+        'user_id',
         'title',
         'description',
         'is_completed',
+        'priority',
         'pdf_path',
+        'original_filename',
     ];
 
     protected $casts = [
         'is_completed' => 'boolean',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

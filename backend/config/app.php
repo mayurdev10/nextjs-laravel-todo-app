@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Frontend Origin
+    |--------------------------------------------------------------------------
+    |
+    | This value is used by the application's CORS middleware to determine
+    | which frontend origin is allowed to access the API.
+    |
+    */
+
+    'frontend_origin' => env('FRONTEND_ORIGIN', 'http://localhost:3000'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
