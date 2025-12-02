@@ -1,0 +1,16 @@
+backend/vendor/
+frontend/node_modules/
+backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.next/
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/storage/framework/cache/*
+!backend/storage/framework/cache/.gitignore
+backend/.phpunit.result.cache
+frontend/.turbo/
+.DS_Store
+
